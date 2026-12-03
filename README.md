@@ -2,6 +2,7 @@
 
 [![Jogar agora](https://img.shields.io/badge/jogar-online-8a4b1f)](https://garturovarela.github.io/segredo-vila-rica/)
 [![Licença: CC BY-NC 4.0](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24769648.svg)](https://doi.org/10.5281/zenodo.24769648)
 
 ![Rua de Vila Rica em pixel art, ao lado do título do jogo](preview.png)
 
@@ -44,7 +45,7 @@ O jogo funciona em qualquer navegador atual, sem instalação e sem cadastro. Ta
 
 ## Como citar
 
-VARELA, Arturo. *O Segredo da Casa de Vila Rica*. Versão 1.0. 2026. Jogo educativo. Disponível em: https://garturovarela.github.io/segredo-vila-rica/.
+VARELA, Arturo. *O Segredo da Casa de Vila Rica*. Versão 1.0. 2026. Jogo educativo. Disponível em: https://garturovarela.github.io/segredo-vila-rica/. DOI: 10.5281/zenodo.24769648.
 
 ## Licença
 
