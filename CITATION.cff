@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Se usar este jogo em aulas, pesquisas ou publicações, cite-o como indicado abaixo."
+title: "O Segredo da Casa de Vila Rica"
+type: software
+version: "1.0"
+date-released: 2026-12-03
+authors:
+  - given-names: Arturo
+    family-names: Varela
+    affiliation: "Universidade do Estado de Minas Gerais (UEMG), Unidade Ubá"
+abstract: >-
+  Jogo educativo de História, em pixel art, ambientado em Vila Rica
+  (atual Ouro Preto, Minas Gerais) em 1789. O jogador explora uma casa
+  colonial e reúne seis pistas para responder por que os moradores de
+  Vila Rica ficaram revoltados em 1789, abordando a tributação do ouro,
+  a Inconfidência Mineira e o trabalho escravizado na mineração.
+keywords:
+  - ensino de História
+  - jogo educativo
+  - Inconfidência Mineira
+  - Vila Rica
+  - Ouro Preto
+  - Brasil Colônia
+  - anos iniciais do Ensino Fundamental
+license: CC-BY-NC-4.0
+url: "https://garturovarela.github.io/segredo-vila-rica/"
+repository-code: "https://github.com/GArturoVarela/segredo-vila-rica"
