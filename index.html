@@ -1723,6 +1723,25 @@ function drawEffects(o, sx, sy, now){
     ctx.fillRect(sx + 20 + k * 8, sy + 44, 4, 2);
   }
 }
+function cocoBubble(o, sx, sy, now){
+  const period = 6500 + ((o.x * 7 + o.y * 13) % 5) * 700;
+  const tt = (now + o.x * 1700 + o.y * 900) % period;
+  if (tt > 1400) return;
+  const rise = Math.min(1, tt / 120);
+  const w = 46, h = 18;
+  let bx = Math.round(sx + 22 - w / 2), by = Math.round(sy - 10 - h + (1 - rise) * 4);
+  bx = Math.max(2, Math.min(VW - w - 2, bx)); by = Math.max(2, by);
+  ctx.save();
+  ctx.globalAlpha = tt > 1200 ? (1400 - tt) / 200 : 1;
+  ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = '#3b2a1a'; ctx.lineWidth = 2;
+  ctx.fillRect(bx, by, w, h); ctx.strokeRect(bx + 1, by + 1, w - 2, h - 2);
+  ctx.fillStyle = '#fffaf0'; ctx.fillRect(bx + 18, by + h - 2, 6, 3);
+  ctx.fillStyle = '#3b2a1a'; ctx.fillRect(bx + 18, by + h, 2, 2); ctx.fillRect(bx + 20, by + h + 2, 2, 2); ctx.fillRect(bx + 22, by + h, 2, 2);
+  ctx.fillStyle = '#8a4b1f'; ctx.font = 'bold 12px "Trebuchet MS", Verdana, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('cocó!', bx + w / 2, by + h / 2 + 1);
+  ctx.restore();
+}
 function draw(now){
   const m = cur();
   const cam = camera();
@@ -1757,6 +1776,8 @@ function draw(now){
     drawEffects(o, sx, sy, now);
   }
   if (!playerDrawn) drawPlayer();
+  // galinhas: balãozinho "cocó!" de tempos em tempos, cada uma no seu ritmo
+  for (const o of list) if (o.spr === 'galinha') cocoBubble(o, o.x * T - cam.x, o.y * T - cam.y, now);
   // marcas de "já visto" e molduras douradas (pistas ainda não encontradas e a porta da casa)
   for (const o of list) {
     if (o.deco) continue;
