@@ -49,7 +49,7 @@ O jogo funciona em qualquer navegador atual, sem instalação e sem cadastro. Ta
 
 ## Como citar
 
-VARELA, Arturo. *O Segredo da Casa de Vila Rica*. Versão 1.1. 2026. Jogo educativo. Disponível em: https://garturovarela.github.io/segredo-vila-rica/. DOI: 10.5281/zenodo.24769648.
+VARELA, Arturo. *O Segredo da Casa de Vila Rica*. Versão 1.1.1. 2026. Jogo educativo. Disponível em: https://garturovarela.github.io/segredo-vila-rica/. DOI: 10.5281/zenodo.24769648.
 
 ## Licença
 
