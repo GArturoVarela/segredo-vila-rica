@@ -85,7 +85,7 @@ body.cheia #sairTela,#wrap:fullscreen #sairTela{display:block}
   #wrap #pad .dpad{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.85}
   #wrap #pad #act{position:absolute;right:12px;top:50%;transform:translateY(-50%);min-height:72px;opacity:.9}
   #wrap #pad #voz,#wrap #pad #som,#wrap #pad #musica,#wrap #pad #personagem,#wrap #pad #reset,#wrap #pad #tela,#wrap #pad #count,#wrap #pad #encerrar:disabled{display:none}
-  #wrap #pad #encerrar{position:absolute;left:8px;top:62px}
+  #wrap #pad #encerrar{position:absolute;right:12px;top:calc(50% + 48px)}
 }
 #wrap:fullscreen{display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:#000}
 #pre9 h2{font-size:1.4rem;letter-spacing:.06em}
@@ -219,8 +219,10 @@ body.semPad #wrap #pad{background:none}
 body.cheia.semPad .ativ{padding-right:18px!important;padding-bottom:14px!important}
 /* tela cheia: as caixas ficam do tamanho do jogo (JS ajusta posição e escala) */
 body.cheia .pre{transform-origin:0 0}
-body.cheia #mini, body.cheia #sairTela{z-index:9}
-@media (orientation:landscape){body.cheia #mini{flex-direction:column}}
+body.preJogo #mini, body.preJogo #sairTela{z-index:9}
+@media (orientation:landscape) and (max-height:739px){body.cheia:not(.semPad) #mini{flex-wrap:wrap;max-width:148px}}
+@media (orientation:landscape) and (min-height:740px){body.cheia #mini{flex-direction:column}}
+@media (orientation:landscape) and (min-height:340px){body.cheia.semPad #mini{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -5370,6 +5372,7 @@ function setCheia(on){
   // na tela cheia não há tecla Esc à mão: o botão diz só "Pular"
   dId('ativPular').textContent = dId('sepPular').textContent = on ? ATIV_TXT.pularToque : ATIV_TXT.pular;
   if (separar) renderSeparar();
+  ajustaPre();
 }
 // controles de toque na tela cheia: ligados por padrão em aparelhos de toque, desligados no computador
 const padLigado = () => prefs.pad === null ? matchMedia('(pointer:coarse)').matches : prefs.pad;
@@ -5380,27 +5383,40 @@ function aplicaPad(){
   b.setAttribute('aria-pressed', on); b.title = on ? 'Controles de toque: ligados' : 'Controles de toque: desligados';
   b.style.opacity = on ? '' : '.55';
 }
-document.getElementById('padMini').addEventListener('click', () => { prefs.pad = !padLigado(); savePrefs(); aplicaPad(); });
+document.getElementById('padMini').addEventListener('click', () => { prefs.pad = !padLigado(); savePrefs(); aplicaPad(); ajustaPre(); });
 aplicaPad();
 // tela cheia: as telas de pergunta (.pre) e a caixa de confirmação têm o tamanho do jogo na janela normal
-// (680 x 510) e são ampliadas até ocuparem só a área do jogo, em vez de esticar pela tela toda
+// (680 x 510) e são ampliadas até ocuparem só a área do jogo, em vez de esticar pela tela toda.
+// Sem margem preta dos lados (tablet deitado), sobra um espaço dentro da caixa para os botões de toque.
+// Em tela pequena (celular), a caixa continua ocupando a tela toda, para a letra não encolher.
 const PRE_W0 = 680, PRE_H0 = 510;
+function areaDoJogo(){ // onde o desenho aparece de verdade (o canvas pode ter faixas pretas dentro dele)
+  const r = cv.getBoundingClientRect(), e = Math.min(r.width / VW, r.height / VH), w = VW * e, h = VH * e;
+  return {left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h};
+}
 function ajustaPre(){
   const w = document.getElementById('wrap'), cheia = document.body.classList.contains('cheia');
-  const r = cv.getBoundingClientRect(), wr = w.getBoundingClientRect();
-  const z = r.width / PRE_W0, ok = cheia && r.width > 0;
+  const r = areaDoJogo(), wr = w.getBoundingClientRect(), deitado = innerWidth > innerHeight;
+  const ok = cheia && r.width >= PRE_W0;
+  const margemX = r.left - wr.left, margemY = wr.bottom - r.top - r.height;
+  // espaço (em px da tela) que os botões tomam da caixa: os pequenos à esquerda, o E à direita ou embaixo
+  const esq = ok && deitado && margemX < 60 ? 60 - margemX : 0;
+  const dir = ok && deitado && padLigado() && margemX < 140 ? 140 - margemX : 0;
+  const baixo = ok && !deitado && padLigado() && margemY < 130 ? 130 - margemY : 0;
+  document.body.classList.toggle('preJogo', ok);
   w.querySelectorAll('.pre').forEach(p => {
-    const s = p.style;
-    // o botão E e as setas ficam na margem preta: a atividade não precisa reservar espaço para eles
-    s.paddingRight = ok && p.classList.contains('ativ') && r.left - wr.left >= 110 ? '18px' : '';
-    s.paddingBottom = ok && p.classList.contains('ativ') && wr.bottom - r.bottom >= 130 ? '14px' : '';
-    if (!ok) { s.left = s.top = s.right = s.bottom = s.width = s.height = s.transform = ''; return; }
+    const s = p.style, ativ = p.classList.contains('ativ');
+    if (!ok) { s.left = s.top = s.right = s.bottom = s.width = s.height = s.transform = s.paddingLeft = s.paddingRight = s.paddingBottom = ''; return; }
+    const z = Math.max(1, (r.width - esq - (ativ ? dir : 0)) / PRE_W0);
+    s.paddingLeft = 18 + esq / z + 'px';
+    s.paddingRight = 18 + (ativ ? dir : 0) / z + 'px';
+    s.paddingBottom = 14 + (ativ ? baixo : 0) / z + 'px';
     s.right = 'auto'; s.bottom = 'auto';
     s.left = (r.left - wr.left) + 'px'; s.top = (r.top - wr.top) + 'px';
-    s.width = PRE_W0 + 'px'; s.height = PRE_H0 + 'px'; s.transform = 'scale(' + z + ')';
+    s.width = r.width / z + 'px'; s.height = r.height / z + 'px'; s.transform = 'scale(' + z + ')';
   });
   const box = document.querySelector('#modal .box');
-  if (box) box.style.transform = ok ? 'scale(' + Math.max(1, z) + ')' : '';
+  if (box) box.style.transform = ok ? 'scale(' + r.width / PRE_W0 + ')' : '';
 }
 window.addEventListener('resize', ajustaPre);
 document.addEventListener('fullscreenchange', () => { ajustaPre(); setTimeout(ajustaPre, 150); setTimeout(ajustaPre, 600); });
