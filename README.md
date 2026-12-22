@@ -21,8 +21,12 @@ Para responder, o jogador procura seis pistas, que abordam a fiscalização da C
 - **Andar:** setas do teclado ou W, A, S, D; em telas sensíveis ao toque, o direcional abaixo do jogo.
 - **Examinar e avançar os textos:** tecla E, Enter ou botão "E · Examinar".
 - As pistas têm moldura dourada; portas e escadas são indicadas por setas brancas.
+- **Mapa:** tecla M mostra ou esconde o mapa.
+- O jogador escolhe a aparência do personagem (menino ou menina, cor da pele e do cabelo).
+- Cada pista traz uma atividade curta; há também glossário, selos e uma atividade final de separação de ideias.
+- Na tela cheia, o botão 🎮 liga ou desliga os controles de toque.
 - O progresso fica salvo no próprio navegador. O botão "Recomeçar" apaga o progresso.
-- Há opções de leitura dos textos em voz alta e de efeitos sonoros.
+- Há opções de leitura dos textos em voz alta, de efeitos sonoros, de música e de letra maior.
 
 ## Uso em sala de aula
 
@@ -45,7 +49,7 @@ O jogo funciona em qualquer navegador atual, sem instalação e sem cadastro. Ta
 
 ## Como citar
 
-VARELA, Arturo. *O Segredo da Casa de Vila Rica*. Versão 1.0. 2026. Jogo educativo. Disponível em: https://garturovarela.github.io/segredo-vila-rica/. DOI: 10.5281/zenodo.24769648.
+VARELA, Arturo. *O Segredo da Casa de Vila Rica*. Versão 1.1. 2026. Jogo educativo. Disponível em: https://garturovarela.github.io/segredo-vila-rica/. DOI: 10.5281/zenodo.24769648.
 
 ## Licença
 
