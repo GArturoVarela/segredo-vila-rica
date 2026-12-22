@@ -10,6 +10,9 @@ Jogo educativo de História, em pixel art, ambientado em Vila Rica (atual Ouro P
 
 **Jogar:** <https://garturovarela.github.io/segredo-vila-rica/>
 
+> ### 🎮 Faço jogos sob encomenda
+> Entre em contato: **(28) 99920-2418**
+
 ## Missão
 
 > Por que os moradores de Vila Rica ficaram revoltados em 1789?
@@ -45,7 +48,7 @@ O jogo funciona em qualquer navegador atual, sem instalação e sem cadastro. Ta
   - fotografia de Ouro Preto (2024), de Tassiocipo, sob licença CC0.
 - As personagens do jogo são fictícias e foram inspiradas no contexto histórico.
 
-**Contato:** a.varela.2015@hotmail.com · Instagram [@arturo.varela06](https://www.instagram.com/arturo.varela06/)
+**Contato:** a.varela.2015@hotmail.com · Instagram [@arturo.varela06](https://www.instagram.com/arturo.varela06/) · Telefone (28) 99920-2418
 
 ## Como citar
 
